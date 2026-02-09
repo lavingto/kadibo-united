@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2E7D32">
+    <title>Kadibo United SHG</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #2E7D32; --secondary: #1565C0; --accent: #FF8F00;
+            --bg: #fff; --text: #333; --card: #f5f5f5;
+        }
+        [data-theme="dark"] { --bg: #121212; --text: #fff; --card: #1e1e1e; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg); color: var(--text); max-width: 500px;
+            margin: 0 auto; min-height: 100vh; padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; padding: 20px; border-radius: 15px; margin-bottom: 20px;
+            text-align: center;
+        }
+        .logo { font-size: 28px; font-weight: bold; margin-bottom: 10px; }
+        .card {
+            background: var(--card); padding: 20px; border-radius: 15px;
+            margin-bottom: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .btn {
+            background: var(--primary); color: white; border: none;
+            padding: 12px 24px; border-radius: 8px; font-weight: bold;
+            width: 100%; margin: 10px 0; cursor: pointer;
+        }
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .stat-card { text-align: center; padding: 15px; background: var(--card); border-radius: 10px; }
+        .nav {
+            position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg);
+            display: flex; justify-content: space-around; padding: 15px;
+            border-top: 1px solid #ddd;
+        }
+        .nav-item { text-align: center; color: var(--text); text-decoration: none; }
+        .install-banner {
+            background: var(--primary); color: white; padding: 15px;
+            border-radius: 10px; margin: 20px 0; text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">🤝 KU</div>
+        <h1>Kadibo United SHG</h1>
+        <p>Together We Grow, United We Prosper</p>
+    </div>
+
+    <div class="install-banner" id="installBanner">
+        <p>📱 Tap below to install app</p>
+        <button class="btn" id="installBtn">Install App</button>
+    </div>
+
+    <div class="card">
+        <h2>Welcome to Kadibo United</h2>
+        <p>Community-driven Self-Help Group since October 2025</p>
+    </div>
+
+    <div class="card">
+        <h3>Member Dashboard</h3>
+        <div class="stats">
+            <div class="stat-card">
+                <div style="font-size: 24px; font-weight: bold; color: var(--primary);">KES 15,400</div>
+                <small>Total Savings</small>
+            </div>
+            <div class="stat-card">
+                <div style="font-size: 24px; font-weight: bold; color: var(--secondary);">18/20</div>
+                <small>Active Members</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Quick Actions</h3>
+        <button class="btn" onclick="showPage('savings')">💳 Make Payment</button>
+        <button class="btn" onclick="showPage('loans')">💰 Apply Loan</button>
+        <button class="btn" onclick="showPage('welfare')">🤝 Welfare Claim</button>
+    </div>
+
+    <div class="card">
+        <h3>Active Project</h3>
+        <p><strong>Gas Business:</strong> KES 70,000 investment</p>
+        <div style="background: #ddd; height: 10px; border-radius: 5px; margin: 10px 0;">
+            <div style="background: var(--primary); width: 45%; height: 100%; border-radius: 5px;"></div>
+        </div>
+        <p>45% complete (KES 31,500 raised)</p>
+    </div>
+
+    <div class="nav">
+        <a class="nav-item" onclick="showPage('dashboard')">🏠 Home</a>
+        <a class="nav-item" onclick="showPage('savings')">💵 Savings</a>
+        <a class="nav-item" onclick="showPage('loans')">📈 Loans</a>
+        <a class="nav-item" onclick="showPage('meetings')">📅 Meetings</a>
+    </div>
+
+    <script>
+        // PWA Installation
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installBanner').style.display = 'block';
+        });
+
+        document.getElementById('installBtn').addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                alert('App installed successfully!');
+                document.getElementById('installBanner').style.display = 'none';
+            }
+        });
+
+        // Theme toggle
+        function toggleTheme() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        // Simple page navigation
+        function showPage(page) {
+            alert(`Opening ${page} page...`);
+            // In full app, this would load actual content
+        }
+
+        // Service Worker for offline
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(console.error);
+        }
+    </script>
+</body>
+</html>
